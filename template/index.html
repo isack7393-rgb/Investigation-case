@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigating Cases | IC</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: white;
+        }
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #111c30;
+        }
+        nav a { color: white; text-decoration: none; margin-left: 15px; }
+        .logo { font-size: 23px; font-weight: bold; color: #38bdf8; }
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero h1 { font-size: 42px; }
+        .hero h1 span { color: #38bdf8; }
+        .hero p {
+            max-width: 650px;
+            margin: 20px auto;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+        .btn {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin: 10px;
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px 8% 70px;
+        }
+        .feature {
+            background: #17243a;
+            padding: 25px;
+            border-radius: 12px;
+            width: 280px;
+        }
+        .feature h3 { color: #38bdf8; }
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            background: #111c30;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">IC | INVESTIGATING CASES</div>
+        <div>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Information. <span>Investigation.</span><br>Accountability.</h1>
+        <p>
+            A platform for submitting information about cases using
+            public sources, supporting responsible review and
+            accountability through human verification.
+        </p>
+        <a class="btn" href="/register">Get Started</a>
+        <a class="btn" href="/login">Member Login</a>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <h3>Submit Reports</h3>
+            <p>Share relevant information and public source links for review.</p>
+        </div>
+        <div class="feature">
+            <h3>Human Review</h3>
+            <p>Submitted information is assessed by authorized reviewers.</p>
+        </div>
+        <div class="feature">
+            <h3>Responsible Reporting</h3>
+            <p>Reports are leads, not proof of guilt or official criminal records.</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Investigating Cases (IC). All rights reserved.
+    </footer>
+</body>
+</html>
