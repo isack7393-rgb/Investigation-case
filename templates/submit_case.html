@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Submit Report | IC</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: white;
+            margin: 0;
+            padding: 25px;
+        }
+        .card {
+            max-width: 600px;
+            margin: 30px auto;
+            background: #17243a;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h2 { color: #38bdf8; }
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 0;
+            border-radius: 6px;
+        }
+        textarea { min-height: 130px; }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #0284c7;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        a { color: #38bdf8; }
+        .message { color: #fbbf24; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Submit Information</h2>
+    <p>Provide relevant information and public source links. Do not submit private personal data or unverified accusations as facts.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}
+        <p class="message">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <input type="text" name="title" placeholder="Report title" required>
+
+        <select name="category" required>
+            <option value="">Select category</option>
+            <option value="Missing Person Information">Missing Person Information</option>
+            <option value="Fraud">Fraud</option>
+            <option value="Cybercrime">Cybercrime</option>
+            <option value="Theft">Theft</option>
+            <option value="Public Safety">Public Safety</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <textarea name="description" placeholder="Describe the information you want reviewed" required></textarea>
+
+        <input type="url" name="source_url" placeholder="Public source URL (optional)">
+
+        <button type="submit">Submit for Review</button>
+    </form>
+
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+</div>
+</body>
+</html>
