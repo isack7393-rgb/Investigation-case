@@ -6,9 +6,20 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
     plan: free
+
+    disk:
+      name: ic-data
+      mountPath: /var/data
+      sizeGB: 1
+
     envVars:
       - key: SECRET_KEY
         generateValue: true
+
       - key: ADMIN_EMAIL
         sync: false
+
+      - key: DATABASE_PATH
+        value: /var/data/ic.db
+        
         
