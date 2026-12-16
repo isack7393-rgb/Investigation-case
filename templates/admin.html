@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IC Admin Dashboard</title>
+    <style>
+        body {
+            background: #0b1220;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h1 { color: #38bdf8; }
+        .card {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        select, button {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+        }
+        a { color: #38bdf8; }
+        .message { color: #fbbf24; }
+    </style>
+</head>
+<body>
+
+<h1>IC Administrator Dashboard</h1>
+<p>Review submitted reports and update their status.</p>
+
+{% with messages = get_flashed_messages() %}
+  {% for message in messages %}
+    <p class="message">{{ message }}</p>
+  {% endfor %}
+{% endwith %}
+
+{% for case in cases %}
+<div class="card">
+    <h3>{{ case.title }}</h3>
+    <p><strong>Category:</strong> {{ case.category }}</p>
+    <p><strong>Submitted by:</strong> {{ case.name }}</p>
+    <p><strong>Email:</strong> {{ case.email }}</p>
+    <p><strong>Description:</strong> {{ case.description }}</p>
+
+    {% if case.source_url %}
+        <p><a href="{{ case.source_url }}" target="_blank" rel="noopener noreferrer">View public source</a></p>
+    {% endif %}
+
+    <p><strong>Current status:</strong> {{ case.status }}</p>
+
+    <form method="POST" action="/admin/case/{{ case.id }}">
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Verified">Verified</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+        <button type="submit">Update Status</button>
+    </form>
+</div>
+{% else %}
+<p>No reports have been submitted yet.</p>
+{% endfor %}
+
+<p><a href="/dashboard">Back to Dashboard</a></p>
+</body>
+</html>
